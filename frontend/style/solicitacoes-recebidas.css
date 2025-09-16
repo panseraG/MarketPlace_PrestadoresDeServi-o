@@ -1,0 +1,266 @@
+/* Reset e configurações base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    color: #2c3e50;
+    line-height: 1.6;
+    padding-top: 80px; /* Compensar header fixo */
+}
+
+/* Header responsivo */
+header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.logo1 {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    flex-shrink: 0; /* Impede que a logo encolha */
+}
+
+.logo1:hover {
+    transform: scale(1.05);
+}
+
+.logo1 img {
+    height: 50px;
+    width: auto;
+    max-width: 100%;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin: 60px 0;
+    letter-spacing: -0.02em;
+    padding: 0 20px;
+}
+
+/* Container principal */
+#lista-solicitacoes {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+/* Cards de solicitação */
+.solicitacao {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    border: 1px solid #e9ecef;
+    transition: all 0.2s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.solicitacao::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #f57c00;
+    border-radius: 12px 12px 0 0;
+}
+
+.solicitacao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-color: #f57c00;
+}
+
+/* Linhas de informação */
+.solicitacao > *:not(.botoes-acao) {
+    font-size: 15px;
+    color: #2c3e50;
+    line-height: 1.5;
+}
+
+.solicitacao strong {
+    color: #495057;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 12px;
+}
+
+/* Container dos botões */
+.botoes-acao {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Botões */
+.aceitar, .recusar {
+    flex: 1;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.aceitar {
+    background: #007BFF;
+    color: white;
+}
+
+.aceitar:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.recusar {
+    background: #dc3545;
+    color: white;
+}
+
+.recusar:hover {
+    background: #c82333;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.aceitar:active, .recusar:active {
+    transform: translateY(0);
+}
+
+/* Mensagem quando não há dados */
+#lista-solicitacoes > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 16px;
+    color: #6c757d;
+    background: white;
+    padding: 60px 40px;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    margin: 40px 0;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px; /* Ajustar para header menor */
+    }
+    
+    header {
+        padding: 0.75rem 1rem;
+        height: 70px;
+    }
+    
+    .logo1 img {
+        height: 40px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+        margin: 40px 0;
+        padding: 0 15px;
+    }
+    
+    #lista-solicitacoes {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 15px;
+    }
+    
+    .solicitacao {
+        padding: 24px;
+    }
+    
+    .botoes-acao {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .aceitar, .recusar {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding-top: 65px;
+    }
+    
+    header {
+        padding: 0.5rem 0.75rem;
+        height: 65px;
+    }
+    
+    .logo1 img {
+        height: 35px;
+    }
+    
+    h1 {
+        font-size: 1.75rem;
+        margin: 30px 0;
+        padding: 0 10px;
+    }
+    
+    #lista-solicitacoes {
+        padding: 0 10px;
+    }
+    
+    .solicitacao {
+        padding: 20px;
+    }
+    
+    .solicitacao strong {
+        display: block;
+        margin-bottom: 4px;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    header {
+        padding: 0.5rem;
+    }
+    
+    .logo1 img {
+        height: 30px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}

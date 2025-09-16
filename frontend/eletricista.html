@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style/eletricista.css" />
+    <title>Arrumaê - Eletricistas</title>
+</head>
+<body>
+<header>
+    <a href="index.html" class="logo1">
+        <img src="Assets/Imagens/logo.svg" alt="Logo Arrumaê" />
+    </a>
+</header>
+
+<div id="lista-eletricistas"></div>
+
+<script>
+    fetch('/eletricista')
+        .then(response => response.json())
+        .then(data => {
+            const lista = document.getElementById('lista-eletricistas');
+            data.forEach(operador => {
+                const card = document.createElement('div');
+                card.innerHTML = `
+                    <p><strong>Nome:</strong> ${operador.NOME}</p>
+                    <button onclick="window.location.href='enviaReq.html?id_operador=${operador.ID_OPERADOR}&nome=${encodeURIComponent(operador.NOME)}'">Solicitar Serviço</button>
+                    <hr>
+                `;
+                lista.appendChild(card);
+            });
+        });
+</script>
+
+<footer>
+    <div class="container footer-content">
+        <div class="footer-links">
+            <a href="aboutus.html">Quem somos?</a>
+            <a href="contato.html">Entre em contato</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

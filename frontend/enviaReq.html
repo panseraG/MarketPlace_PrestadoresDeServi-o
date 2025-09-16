@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/enviareq.css">
+    <title>Arrumaê - Requisição</title>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo1">
+            <img src="Assets/Imagens/logo.svg" alt="Logo Arrumaê">
+        </a>
+    </header>
+
+    <div class="pegatudo">
+        <div class="titulo">
+            <h1>Envie uma requisição de orçamento para o profissional: <span id="nome-operador">Carregando...</span></h1>
+
+        </div>
+
+        <div class="container">
+            <div class="foto_perfil">
+                <img class="foto" src="Assets/Imagens/Imagem%20Encanador.png" alt="Foto Encanador">
+                <br>
+            </div>
+        </div>
+
+        <div class="descreva">
+            <h3>Descreva o seu problema:</h3>
+        </div>
+
+       <form id="form-requisicao">
+    <input type="hidden" name="id_operador" id="id-operador">
+    <div>
+        <input class="problemas" type="text" id="problema" name="observacao" required>
+    </div>
+    <div class="button">
+        <button type="submit" class="btn">Enviar solicitação</button>
+    </div>
+</form>
+
+    </div>
+
+
+   <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const idOperador = urlParams.get('id_operador');
+    const nomeOperador = urlParams.get('nome');
+
+    if (nomeOperador) {
+        document.getElementById('nome-operador').textContent = decodeURIComponent(nomeOperador);
+    }
+
+    if (idOperador) {
+        document.getElementById('id-operador').value = idOperador;
+    }
+
+    document.getElementById("form-requisicao").addEventListener("submit", async function (e) {
+        e.preventDefault(); // Evita recarregar a página
+
+        const id_operador = document.getElementById("id-operador").value;
+        const observacao = document.getElementById("problema").value;
+
+        try {
+            const response = await fetch('/enviar-requisicao', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ id_operador, observacao })
+            });
+
+            if (!response.ok) throw new Error('Erro ao enviar solicitação.');
+
+            alert('✅ Solicitação enviada com sucesso! Em breve o operador entrará em contato.');
+            document.getElementById("problema").value = '';
+
+        }catch (err) {
+    console.error(err);
+    window.location.href = 'entrar.html';
+}
+    });
+</script>
+
+</body>
+
+</html>

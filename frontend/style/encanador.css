@@ -1,0 +1,236 @@
+/* Reset e configurações básicas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo1 {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.logo1:hover {
+    transform: scale(1.05);
+}
+
+.logo1 img {
+    height: 50px;
+    width: auto;
+}
+
+/* Container principal */
+#lista-encanadores {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem 4rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    flex: 1;
+}
+
+/* Cards dos encanadores */
+#lista-encanadores > div {
+    background: #fff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid #ff6600;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+
+
+/* Espaço para foto do operador */
+.operador-foto {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    border: 3px solid #ff6600;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #ff6600;
+    position: relative;
+}
+
+.operador-foto::before {
+    content: "👤";
+}
+
+.operador-foto img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Texto do card */
+#lista-encanadores p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+#lista-encanadores strong {
+    color: #ff6600;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/* Botão de solicitar serviço */
+#lista-encanadores button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+}
+
+#lista-encanadores button:hover {
+    background: #e55a00;
+}
+
+#lista-encanadores button:active {
+    transform: scale(0.98);
+}
+
+/* Separador */
+#lista-encanadores hr {
+    display: none; /* Removemos o hr já que os cards têm separação natural */
+}
+
+/* Footer */
+footer {
+    background: #ff6600;
+    color: white;
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: 2px solid white;
+    background: transparent;
+}
+
+.footer-links a:hover {
+    background: white;
+    color: #ff6600;
+}
+
+/* Estados de carregamento */
+#lista-encanadores:empty::before {
+    content: 'Carregando encanadores...';
+    display: block;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    padding: 4rem 2rem;
+    grid-column: 1 / -1;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    header {
+        padding: 1rem;
+    }
+    
+    #lista-encanadores {
+        grid-template-columns: 1fr;
+        margin: 1rem auto;
+        padding: 0 1rem;
+        gap: 1.5rem;
+    }
+    
+    #lista-encanadores > div {
+        padding: 1.5rem;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #lista-encanadores > div {
+        padding: 1rem;
+    }
+    
+    #lista-encanadores button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Animações */
+/* Removidas todas as animações conforme solicitado */
+
+/* Hover effects adicionais */
+/* Removidos os hover effects com animações */
+
+/* Melhorias de acessibilidade */
+#lista-encanadores button:focus {
+    outline: 3px solid #ff6600;
+    outline-offset: 2px;
+}
+
+.footer-links a:focus {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/perfilOp.css">
+    <title>Arrumaê - perfil</title>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo1">
+            <img src="Assets/Imagens/logo.svg" alt="Logo Arrumaê" />
+        </a>
+
+        <section class="botoesperf">
+            <button class="servicos-btn" onclick="window.location.href='contatos.html'">
+                Ver Contatos de Serviços Aprovados
+            </button>
+
+            <button class="solicitations-btn" onclick="window.location.href='solicitacoes.html'">
+                📋 Solicitações
+            </button>
+        </section>
+    </header>
+
+
+
+
+    <div class="profile-section">
+        <div class="profile-card">
+            <div class="profile-image-container">
+                <div class="profile-image" id="profileImage">
+                    📷
+                </div>
+                <div class="upload-overlay" onclick="document.getElementById('profileUpload').click()">
+                    📁
+                </div>
+                <input type="file" id="profileUpload" accept="image/*" onchange="handleProfileUpload(event)">
+            </div>
+
+            <div class="name-section">
+                <input type="text" class="name-input" id="userName" placeholder="Digite seu nome..." value=""
+                    onchange="handleNameChange()">
+
+            </div>
+
+            <div class="description-section">
+                <h2 class="section-title">
+                    📝 Descrição Profissional
+                </h2>
+                <textarea class="description-textarea"
+                    placeholder="Conte um pouco sobre sua experiência, especialidades e diferenciais como profissional..."
+                    id="professionalDescription"></textarea>
+            </div>
+        </div>
+
+        <div class="certificates-section">
+            <div class="certificates-header">
+
+            </div>
+        </div>
+
+        <button class="save-btn" onclick="saveProfile()">
+            💾 Salvar Perfil
+        </button>
+    </div>
+
+
+    <div class="solicitations-panel" id="solicitationsPanel">
+        <div class="solicitations-header">
+            <h3>Solicitações Recebidas</h3>
+            <button class="close-btn" onclick="closeSolicitations()">✕</button>
+        </div>
+        <div id="solicitationsList">
+
+        </div>
+    </div>
+
+
+    <div class="modal" id="certificateModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Adicionar Certificado</h3>
+            <div class="form-group">
+                <label class="form-label">Nome do Certificado</label>
+                <input type="text" class="form-input" id="certificateName"
+                    placeholder="Ex: Certificado em Instalações Elétricas">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Instituição</label>
+                <input type="text" class="form-input" id="certificateInstitution" placeholder="Ex: SENAI">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Data de Conclusão</label>
+                <input type="date" class="form-input" id="certificateDate">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Arquivo do Certificado</label>
+                <input type="file" class="form-input" id="certificateFile" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeCertificateModal()">Cancelar</button>
+                <button class="add-certificate-btn" onclick="addCertificate()">Adicionar</button>
+            </div>
+        </div>
+    </div>
+    <script src="perfilop1.js"></script>
+</body>

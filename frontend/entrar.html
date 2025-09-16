@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arrumaê - Login</title>
+  <link rel="stylesheet" href="style/entrar.css">
+</head>
+<body>
+<header>
+    <a href="index.html" class="logo1">
+        <img src="Assets/Imagens/logo.svg">
+    </a>
+</header>
+
+  <main>
+    <div class="card">
+      <h1>Entrar</h1>
+      <form class="formlogin" action="/login" method="POST">
+        <label for="email">Email</label>
+        <input class="inputlog" type="email" id="email" name="login" placeholder="Digite seu email" required>
+
+        <label for="senha">Senha</label>
+        <input class="inputlog" type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

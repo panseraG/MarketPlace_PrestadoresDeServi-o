@@ -1,0 +1,667 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    height: 1000px;
+}
+
+header {
+     background: #fff;
+     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+     padding: 1rem 2rem;
+     position: sticky;
+     top: 0;
+     z-index: 100;
+ }
+
+ .logo1 {
+     display: inline-block;
+     transition: transform 0.3s ease;
+ }
+
+ .logo1:hover {
+     transform: scale(1.05);
+ }
+
+ .logo1 img {
+     height: 50px;
+     width: auto;
+ }
+
+.solicitations-btn {
+    position: absolute;
+    right: 30px;
+    top: 30px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid #ff6b35;
+    color: #ff6b35;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.solicitations-btn:hover {
+    background: white;
+    color: #ff6b35;
+}
+
+.servicos-btn{
+    position: absolute;
+    right: 180px;
+    top: 30px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid #ff6b35;
+    color: #ff6b35;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.servicos-btn:hover {
+    background: white;
+    color: #ff6b35;
+}
+
+/* Seção do perfil */
+.profile-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    padding: 40px;
+}
+
+.profile-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    height: fit-content;
+}
+
+.profile-image-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff6b35;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: #6c757d;
+}
+
+.upload-overlay {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #ff6b35;
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-overlay:hover {
+    background: #ff5722;
+    transform: scale(1.1);
+}
+
+.profile-image input[type="file"] {
+    display: none;
+}
+
+.name-section {
+    margin-bottom: 40px;
+}
+
+.name-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.name-input {
+    width: 100%;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-bottom: 3px solid #e9ecef;
+    padding: 15px 0;
+    color: #333;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.name-input:focus {
+    outline: none;
+    border-bottom-color: #ff6b35;
+    transform: scale(1.02);
+}
+
+.name-input::placeholder {
+    color: #adb5bd;
+}
+
+.operator-profession {
+    font-size: 18px;
+    color: #ff6b35;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.description-section {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.description-textarea {
+    width: 100%;
+    min-height: 150px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+.description-textarea:focus {
+    outline: none;
+    border-color: #ff6b35;
+}
+
+/* Seção de certificados */
+.certificates-section {
+    margin-top: 40px;
+    padding: 0 40px 40px;
+}
+
+.certificates-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.add-certificate-btn {
+    background: #ff6b35;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.add-certificate-btn:hover {
+    background: #ff5722;
+    transform: translateY(-2px);
+}
+
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.certificate-card {
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.certificate-card:hover {
+    border-color: #ff6b35;
+    transform: translateY(-2px);
+}
+
+.certificate-icon {
+    font-size: 48px;
+    color: #ff6b35;
+    margin-bottom: 15px;
+}
+
+.certificate-name {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.certificate-date {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.save-btn {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 20px 40px 40px;
+    transition: all 0.3s ease;
+    display: block;
+    width: auto;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* Panel de solicitações */
+.solicitations-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.solicitations-panel.open {
+    right: 0;
+}
+
+.solicitations-header {
+    background: #ff6b35;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.solicitation-item {
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.solicitation-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.solicitation-details {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.solicitation-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.accept-btn,
+.reject-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 80px;
+}
+
+.accept-btn {
+    background: #28a745;
+    color: white;
+}
+
+.reject-btn {
+    background: #dc3545;
+    color: white;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e9ecef;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #ff6b35;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* RESPONSIVIDADE */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .profile-section {
+        gap: 30px;
+        padding: 30px;
+    }
+    
+    .certificates-section {
+        padding: 0 30px 30px;
+    }
+    
+    .save-btn {
+        margin: 20px 30px 30px;
+    }
+}
+
+/* Tablets pequenos */
+@media (max-width: 768px) {
+    header {
+        padding: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .header-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .logo1 img {
+        height: 40px;
+    }
+    
+    .profile-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .profile-image-container {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .name-input {
+        font-size: 24px;
+    }
+    
+    .description-section {
+        padding: 20px;
+    }
+    
+    .certificates-section {
+        padding: 0 20px 20px;
+        margin-top: 20px;
+    }
+    
+    .certificates-header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .certificates-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+    
+    .solicitations-panel {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .save-btn {
+        margin: 20px;
+        width: calc(100% - 40px);
+    }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+    header {
+        padding: 0.75rem;
+    }
+    
+    .solicitations-btn,
+    .servicos-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+    
+    .logo1 img {
+        height: 35px;
+    }
+    
+    .profile-section {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .profile-card,
+    .description-section {
+        padding: 20px;
+    }
+    
+    .profile-image-container {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .profile-image {
+        font-size: 36px;
+    }
+    
+    .upload-overlay {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .name-input {
+        font-size: 20px;
+        padding: 10px 0;
+    }
+    
+    .section-title {
+        font-size: 18px;
+    }
+    
+    .description-textarea {
+        min-height: 120px;
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .certificates-section {
+        padding: 0 15px 15px;
+    }
+    
+    .certificates-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .certificate-card {
+        padding: 15px;
+    }
+    
+    .certificate-icon {
+        font-size: 36px;
+    }
+    
+    .save-btn {
+        padding: 12px 30px;
+        font-size: 16px;
+        margin: 15px;
+        width: calc(100% - 30px);
+    }
+    
+    .modal-content {
+        padding: 20px;
+        width: 95%;
+    }
+    
+    .modal-actions {
+        justify-content: stretch;
+    }
+    
+    .modal-actions button {
+        flex: 1;
+    }
+    
+    .solicitation-actions {
+        flex-direction: column;
+    }
+    
+    .accept-btn,
+    .reject-btn {
+        width: 100%;
+    }
+}
+
+/* Smartphones muito pequenos */
+@media (max-width: 360px) {
+    .header-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .solicitations-btn,
+    .servicos-btn {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .profile-section {
+        padding: 10px;
+    }
+    
+    .profile-card,
+    .description-section {
+        padding: 15px;
+    }
+    
+    .certificates-section {
+        padding: 0 10px 10px;
+    }
+    
+    .save-btn {
+        margin: 10px;
+        width: calc(100% - 20px);
+    }
+}

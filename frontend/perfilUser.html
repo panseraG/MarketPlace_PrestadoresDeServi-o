@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/perfiluser.css">
+    <title>Arrumaê - Pintor</title>
+</head>
+<body>
+<header>
+    <a href="index.html" class="logo1">
+        <img src="Assets/Imagens/logo.svg" alt="Logo Arrumaê" />
+    </a>
+</header>
+
+        <div class="profile-content">
+            <div class="profile-image-container">
+                <div class="profile-image" id="profileImage">
+                    👤
+                </div>
+                <div class="upload-overlay" onclick="document.getElementById('profileUpload').click()">
+                    📷
+                </div>
+                <input type="file" id="profileUpload" accept="image/*" onchange="handleProfileUpload(event)">
+            </div>
+
+            <div class="name-section">
+                <div class="name-label">Nome Completo</div>
+                <input 
+                    type="text" 
+                    class="name-input" 
+                    id="userName" 
+                    placeholder="Digite seu nome..."
+                    value=""
+                    onchange="handleNameChange()"
+                >
+                <div class="edit-indicator"></div>
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Serviços</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4.8</span>
+                    <span class="stat-label">Avaliação</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Anos</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="saveProfile()">
+                    <span id="saveButtonText">💾 Salvar Perfil</span>
+                </button>
+                <a href="index.html" class="btn btn-secondary">
+                    🏠 Voltar ao Início
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        ✅ Perfil salvo com sucesso!
+    </div>
+    <script src="perfiluser.js"></script>
+</body>
